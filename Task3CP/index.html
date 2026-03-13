@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Task 3 Creating Procedure</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f5f7fa;
+        margin: 0;
+        padding: 0;
+    }
+    header {
+        background-color: #2c3e50;
+        color: white;
+        text-align: center;
+        padding: 10px 0;
+    }
+    .container {
+        width: 85%;
+        max-width: 1000px;
+        margin: 30px auto;
+    }
+    h1, h2 {
+        color: #d37070;
+    }
+    .section {
+        background-color: white;
+        padding: 20px 25px;
+        margin-bottom: 25px;
+        border-radius: 8px;
+        box-shadow: 0px 2px 8px rgba(0,0,0,0.1);
+    }
+    pre {
+        background-color: #272822;
+        color: #f8f8f2;
+        padding: 15px;
+        border-radius: 6px;
+        overflow-x: auto;
+    }
+    img {
+        width: 100%;
+        max-width: 750px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        margin-top: 10px;
+    }
+    footer {
+        background-color: #2c3e50;
+        color: white;
+        text-align: center;
+        padding: 15px 0;
+        margin-top: 40px;
+    }
+    p {
+        line-height: 1.6;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Task 3 Creating Procedure</h1>
+    
+</header>
+
+<div class="container">
+
+    <div class="section">
+        <h2>1. SQL Code for Creating the Stored Procedure</h2>
+        <pre>
+DELIMITER //
+CREATE PROCEDURE CompareEmployeeSalaries(
+    IN emp1_id INT,
+    IN emp2_id INT
+)
+BEGIN
+    DECLARE emp1_salary DECIMAL(10,2);
+    DECLARE emp2_salary DECIMAL(10,2);
+    DECLARE emp1_name VARCHAR(50);
+    DECLARE emp2_name VARCHAR(50);
+
+    SELECT first_name, salary
+    INTO emp1_name, emp1_salary
+    FROM employees
+    WHERE employee_id = emp1_id;
+
+    SELECT first_name, salary
+    INTO emp2_name, emp2_salary
+    FROM employees
+    WHERE employee_id = emp2_id;
+
+    IF emp1_salary > emp2_salary THEN
+        SELECT CONCAT('Employee ', emp1_id, ' (', emp1_name,
+        ') has a higher salary than Employee ',
+        emp2_id, ' (', emp2_name, ')') AS Result;
+    ELSEIF emp2_salary > emp1_salary THEN
+        SELECT CONCAT('Employee ', emp2_id, ' (', emp2_name,
+        ') has a higher salary than Employee ',
+        emp1_id, ' (', emp1_name, ')') AS Result;
+    ELSE
+        SELECT 'Both employees have equal salaries' AS Result;
+    END IF;
+END //
+DELIMITER ;
+         <div class="flex-container">
+        <div class="flex-item">
+            <p>Screenshot of Creating the Stored Procedure:</p>
+            <img src="5.png" alt="Create Routine Screenshot">
+        </div>
+        <div class="flex-item">
+            <p>Output / Result of Creating Procedure:</p>
+            <img src="6.png" alt="Output Screenshot">
+        </div>
+    </div>
+</div>
+
+    <div class="section">
+        <h2>2. Execution of the Stored Procedure</h2>
+        <pre>
+CALL CompareEmployeeSalaries(100,101);
+        </pre>
+        <p>Screenshot showing the execution command:</p>
+        <img src="7.png" alt="Execution Command Screenshot">
+    </div>
+
+    <div class="section">
+        <h2>3. Execution Result</h2>
+        <p>Screenshot of the output/result returned by the procedure:</p>
+        <img src="8.png" alt="Procedure Execution Result">
+    </div>
+
+    <div class="section">
+        <h2>4. SQL Commands Index / Additional Screenshots</h2>
+        <p>Screenshot 1:</p>
+        <img src="1.png" alt="SQL Command Screenshot 1">
+        <p>Screenshot 2:</p>
+        <img src="2.png" alt="SQL Command Screenshot 2">
+        <p>Screenshot 3:</p>
+        <img src="3.png" alt="SQL Command Screenshot 3">
+        <p>Screenshot 4:</p>
+        <img src="4.png" alt="SQL Command Screenshot 4">
+       
+    </div>
+
+</div>
+
+<footer>
+    @TABURMEN
+</footer>
+
+</body>
+</html>
